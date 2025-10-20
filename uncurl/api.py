@@ -45,8 +45,6 @@ def parse_context(curl_command):
 
         if header_key.lower() == 'cookie':
             cookie = Cookie.SimpleCookie(header_value)
-            for key in cookie:
-                cookie_dict[key] = cookie[key].value
         else:
             quoted_headers[header_key] = header_value.strip()
 
