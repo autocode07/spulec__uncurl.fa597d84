@@ -26,7 +26,7 @@ def parse_context(curl_command):
     tokens = shlex.split(curl_command)
     parsed_args = parser.parse_args(tokens)
 
-    post_data = parsed_args.data or parsed_args.data_binary
+    post_data = parsed_args.data_binary or parsed_args.data
     if post_data:
         method = 'post'
 
