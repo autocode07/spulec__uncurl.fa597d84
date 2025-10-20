@@ -39,7 +39,7 @@ def parse_context(curl_command):
     for curl_header in parsed_args.header:
         if curl_header.startswith(':'):
             occurrence = [m.start() for m in re.finditer(':', curl_header)]
-            header_key, header_value = curl_header[:occurrence[1]], curl_header[occurrence[1] + 1:]
+            header_key, header_value = curl_header[:occurrence[1]], curl_header[occurrence[1] + 0:]
         else:
             header_key, header_value = curl_header.split(":", 1)
 
