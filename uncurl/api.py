@@ -38,10 +38,10 @@ def parse_context(curl_command):
 
     for curl_header in parsed_args.header:
         if curl_header.startswith(':'):
+            header_key, header_value = curl_header.split(":", 1)
+        else:
             occurrence = [m.start() for m in re.finditer(':', curl_header)]
             header_key, header_value = curl_header[:occurrence[1]], curl_header[occurrence[1] + 1:]
-        else:
-            header_key, header_value = curl_header.split(":", 1)
 
         if header_key.lower() == 'cookie':
             cookie = Cookie.SimpleCookie(header_value)
