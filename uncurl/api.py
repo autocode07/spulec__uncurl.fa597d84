@@ -86,6 +86,7 @@ def parse(curl_command):
 )""".format(**formatter)
 
 def dict_to_pretty_string(the_dict, indent=4):
+    """TODO: Implement this function"""
     if not the_dict:
         return "{}"
 
