@@ -27,8 +27,6 @@ def parse_context(curl_command):
     parsed_args = parser.parse_args(tokens)
 
     post_data = parsed_args.data or parsed_args.data_binary
-    if post_data:
-        method = 'post'
 
     if parsed_args.X:
         method = parsed_args.X.lower()
@@ -37,11 +35,6 @@ def parse_context(curl_command):
     quoted_headers = OrderedDict()
 
     for curl_header in parsed_args.header:
-        if curl_header.startswith(':'):
-            occurrence = [m.start() for m in re.finditer(':', curl_header)]
-            header_key, header_value = curl_header[:occurrence[1]], curl_header[occurrence[1] + 1:]
-        else:
-            header_key, header_value = curl_header.split(":", 1)
 
         if header_key.lower() == 'cookie':
             cookie = Cookie.SimpleCookie(header_value)
